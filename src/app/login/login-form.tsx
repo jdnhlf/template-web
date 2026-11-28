@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { createClient } from "@/lib/supabase/client";
 
 export function LoginForm({
@@ -40,10 +43,10 @@ export function LoginForm({
 
   return (
     <form className="space-y-4" onSubmit={submit}>
-      <label className="block space-y-1 text-sm">
-        <span className="font-medium">Email</span>
-        <input
-          className="w-full rounded border border-zinc-300 bg-transparent px-3 py-2 text-sm dark:border-zinc-700"
+      <div className="space-y-2">
+        <Label htmlFor="email">Email</Label>
+        <Input
+          id="email"
           type="email"
           name="email"
           autoComplete="email"
@@ -51,12 +54,12 @@ export function LoginForm({
           value={email}
           onChange={(event) => setEmail(event.target.value)}
         />
-      </label>
+      </div>
 
-      <label className="block space-y-1 text-sm">
-        <span className="font-medium">Password</span>
-        <input
-          className="w-full rounded border border-zinc-300 bg-transparent px-3 py-2 text-sm dark:border-zinc-700"
+      <div className="space-y-2">
+        <Label htmlFor="password">Password</Label>
+        <Input
+          id="password"
           type="password"
           name="password"
           autoComplete="current-password"
@@ -65,21 +68,17 @@ export function LoginForm({
           value={password}
           onChange={(event) => setPassword(event.target.value)}
         />
-      </label>
+      </div>
 
       {message ? (
-        <p className="text-sm text-red-600 dark:text-red-400" role="alert">
+        <p className="text-destructive text-sm" role="alert">
           {message}
         </p>
       ) : null}
 
-      <button
-        className="bg-foreground text-background w-full rounded px-3 py-2 text-sm font-medium disabled:opacity-60"
-        type="submit"
-        disabled={pending}
-      >
+      <Button className="w-full" type="submit" disabled={pending}>
         {pending ? "Working..." : "Sign in"}
-      </button>
+      </Button>
     </form>
   );
 }
